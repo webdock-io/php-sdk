@@ -5,9 +5,16 @@ use Webdock\BaseApi;
 class Profile extends BaseApi
 {
     protected $endpoint = 'profiles';
-    public function list($locationId)
+    public function list(string $locationId, ?string $profileSlug = null)
     {
-        $params = ['query' => ['locationId' => $locationId]];
+         $query = ['locationId' => $locationId];
+        
+        if ($profileSlug !== null) {
+            $query['profileSlug'] = $profileSlug;
+        }
+
+        $params = ['query' => $query];
+
         return $this->execute($this->endpoint, 'GET', $params);
     }
 }
