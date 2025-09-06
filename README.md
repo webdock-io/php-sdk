@@ -287,8 +287,8 @@ Full API documentation is available at https://api.webdock.io/
     <summary> Show example </summary>
 
   ```php
-  $locationId = 1002;
-  $locations = $client->profile->list($locationId);
+  $locationId = "dk";
+  $profiles = $client->profile->list($locationId);
   ```
 
   </details>
